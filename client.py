@@ -1,3 +1,5 @@
+import json
+
 from fastmcp import Client
 
 client = Client("http://127.0.0.1:8090/llm/mcp/")
@@ -24,23 +26,26 @@ async def call_mcp():
 
         # Call a tool
         try:
-            result = await client.call_tool("read_users_users")
-            print("\n===============================Read Users Tool Result===============================\n")
-            print(result.content[0].text)
+            result = await client.read_resource("resource://read_users_users")
+            print("\n===============================Read Users Resource Result===============================\n")
+            print(result[0].text)
 
             result = await client.call_tool("create_user_users", {"name": "John Doe", "email": "john.doe@example.com"})
             print("\n===============================Create User Tool Result===============================\n")
             print(result.content[0].text)
 
-            result = await client.call_tool("read_user_users", {"user_id": 1})
-            print("\n===============================Read User Tool Result===============================\n")
-            print(result.content[0].text)
+            created_user = json.loads(result.content[0].text)
+            user_id = created_user["id"]
 
-            result = await client.call_tool("update_user_users", {"user_id": 1, "name": "Sam Smith", "email": "sam.smith@example.com"})
+            result = await client.read_resource(f"resource://read_user_users/{user_id}")
+            print("\n===============================Read User Resource Result===============================\n")
+            print(result[0].text)
+
+            result = await client.call_tool("update_user_users", {"user_id": user_id, "name": "Sam Smith", "email": "sam.smith@example.com"})
             print("\n===============================Update User Tool Result===============================\n")
             print(result.content[0].text)
 
-            result = await client.call_tool("delete_user_users", {"user_id": 1})
+            result = await client.call_tool("delete_user_users", {"user_id": user_id})
             print("\n===============================Delete User Tool Result===============================\n")
             print(result.content[0].text)
 
