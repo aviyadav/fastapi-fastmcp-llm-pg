@@ -2,8 +2,6 @@
 
 A proof-of-concept that exposes a FastAPI CRUD API as an [MCP (Model Context Protocol)](https://modelcontextprotocol.io/) server, so an LLM agent can operate the API through tools and resources instead of hand-written HTTP calls.
 
-Based on [Simplify LLM Integration: Convert FastAPI Endpoints to MCP Server with FastMCP](https://medium.com/@sajith_k/simplify-llm-integration-convert-fastapi-endpoints-to-mcp-server-with-fastmcp-2f0f5e39f6dc).
-
 ## Concept
 
 The project demonstrates three layers working together:
